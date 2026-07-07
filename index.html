@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/png" href="./assets/icon_calculator.png">
+    <title>Calculadora Simples</title>
+</head>
+
+<body>
+    <div id="calculator">
+        <div id="head">
+            <h1>Calculadora Simples</h1>
+        </div>
+
+        <div id="inputs">
+            <div id="first" class="number_in">
+                <label>Primeiro número - <span>a</span> :</label>
+                <input type="number" id="a" name="a" placeholder="Ex: 3.1416" required>
+            </div>
+
+            <div id="second" class="number_in">
+                <label>Segundo número - <span>b</span> :</label>
+                <input type="number" id="b" name="b" placeholder="Ex: 2147483647" required>
+            </div>
+            <div id="operator">
+                <label>Operador</label>
+                <select id="operator_selector" name="operator_selector" required>
+                    <option value="addit">+</option>
+                    <option value="subt">-</option>
+                    <option value="mult">*</option>
+                    <option value="divis">/</option>
+                </select>
+            </div>
+
+            <input type="submit" id="submit" value="Calcular">
+        </div>
+
+        <div id="outputs">
+            <div>
+                <p id="formated_operation"><span>a + b</span></p>
+                <p id="answer"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

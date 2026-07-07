@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Dives+Akuru&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --indigo-900: #1e1b4b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4338ca;
+    --indigo-500: #4f46e5;
+    --indigo-400: #6366f1;
+    --indigo-200: #c7d2fe;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #f3f2ff;
+}
+
+html {
+    width: 100vw;
+    height: 100vh;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+
+    font-family: "Rajdhani", sans-serif;
+    background: linear-gradient(160deg,
+            var(--indigo-50) 0%,
+            var(--indigo-100) 55%,
+            var(--indigo-200) 100%);
+}
+
+
+#calculator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    width: 30rem;
+    height: 50rem;
+    padding: 2.5rem 3rem 4rem 3rem;
+
+    position: relative;
+    background-color: white;
+    border-radius: 2rem;
+    border-top: 4px solid var(--indigo-500);
+    border-bottom: 4px solid var(--indigo-500);
+    box-shadow: 0 0.6rem 2rem rgba(30, 27, 75, 0.1);
+    overflow: hidden;
+}
+
+#head {
+    font-family: "Share Tech Mono", monospace;
+    color: var(--indigo-900);
+    text-align: center;
+}
+
+#head h1 {
+    font-size: 2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 0.15rem solid var(--indigo-200);
+}
+
+#inputs {
+    display: grid;
+    width: 100%;
+    align-items: center;
+    grid-template-columns: 1.3fr 1fr;
+    row-gap: 1.6rem;
+    column-gap: 1.2rem;
+    grid-template-areas:
+        "_first _operator"
+        "_second _operator"
+        "_submit _submit"
+    ;
+}
+
+#first {
+    grid-area: _first;
+}
+
+#second {
+    grid-area: _second;
+}
+
+#operator {
+    grid-area: _operator;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background-color: var(--indigo-50);
+    border: 1px solid var(--indigo-100);
+    border-radius: 1.1rem;
+}
+
+#submit {
+    grid-area: _submit;
+}
+
+.number_in {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.number_in label {
+    font-size: 1.1rem;
+    color: var(--indigo-900);
+    font-weight: 500;
+}
+
+#operator label {
+    font-size: 1.1rem;
+    color: var(--indigo-900);
+    font-weight: 500;
+}
+
+.number_in input {
+    background-color: var(--indigo-50);
+    border: 1px solid var(--indigo-100);
+    border-radius: 0.6rem;
+    padding: 0.7rem 1rem 0.7rem 1rem;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.1rem;
+    color: var(--indigo-900);
+    transition: all 0.2s ease;
+}
+
+.number_in input:hover {
+    border-color: var(--indigo-400);
+    background-color: var(--indigo-100);
+}
+
+.number_in input:focus {
+    outline: none;
+    border-color: var(--indigo-400);
+}
+
+#operator select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: white;
+    border: 1px solid var(--indigo-200);
+    border-radius: 0.6rem;
+    padding: 0.6rem 2.2rem 0.6rem 1rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.1rem;
+    color: var(--indigo-700);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#operator select:hover {
+    border-color: var(--indigo-400);
+    transform: translateY(-0.05rem);
+}
+
+#operator select:focus {
+    outline: none;
+    border-color: var(--indigo-400);
+}
+
+#submit {
+    width: 100%;
+    padding: 0.9rem 0 0.9rem 0;
+    border: none;
+    border-radius: 1000rem;
+    background-color: var(--indigo-500);
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+#submit:hover {
+    box-shadow: 0 0.9rem 1.5rem rgba(67, 56, 202, 0.2);
+    transform: translateY(-0.1rem);
+}
+
+#submit:active {
+    transform: translateY(0);
+    box-shadow: 0 0.6rem 1.3rem rgba(30, 27, 75, 0.08);
+}
+
+#outputs {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#outputs > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    background-color: var(--indigo-50);
+    border: 1px solid var(--indigo-100);
+    border-radius: 1.1rem;
+    text-align: center;
+}
+
+#answer {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.6rem;
+    color: var(--indigo-900);
+    font-weight: 600;
+}
+
+span {
+    font-family: "Noto Serif Dives Akuru", 'Times New Roman', Times, sans-serif;
+    font-size: 1rem;
+    color: var(--indigo-500);
+}
